@@ -3,6 +3,16 @@
 	"EngineAssociation": "{3ECCDA3B-4380-1223-FB8A-6B8E68EA60B7}",
 	"Category": "",
 	"Description": "",
+	"Modules": [
+		{
+			"Name": "Below_The_Depths",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine"
+			]
+		}
+	],
 	"Plugins": [
 		{
 			"Name": "ModelingToolsEditorMode",
