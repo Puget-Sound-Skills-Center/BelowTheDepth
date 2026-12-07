@@ -1,0 +1,25 @@
+{
+  "configurations": [
+    {
+      "name": "Unreal Engine 5.8",
+      "compilerPath": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe",
+      "includePath": [
+        "${workspaceFolder}/Source/**",
+        "${workspaceFolder}/Intermediate/Build/Win64/UnrealEditor/Inc/**",
+        "${workspaceFolder}/Intermediate/Build/Win64/x64/**",
+        "C:/Epic Games/5.8/Engine/Source/**",
+        "C:/Epic Games/5.8/Engine/Plugins/**",
+        "C:/Epic Games/5.8/Engine/Shaders/**",
+        "C:/Epic Games/5.8/Engine/Intermediate/Build/Win64/UnrealEditor/Inc/**",
+        "C:/Epic Games/5.8/Engine/Intermediate/Build/Win64/x64/**"
+      ],
+      "forcedInclude": [
+        "${workspaceFolder}/Intermediate/Build/Win64/x64/UnrealEditor/Development/Below_The_Depths/Definitions.Below_The_Depths.h",
+        "${workspaceFolder}/Intermediate/Build/Win64/x64/Below_The_DepthsEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.InclOrderUnreal5_6.h"
+      ],
+      "cppStandard": "c++20",
+      "intelliSenseMode": "windows-msvc-x64"
+    }
+  ],
+  "version": 4
+}
