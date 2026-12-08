@@ -3,9 +3,9 @@
 #include "Components/ProgressBar.h"
 #include "Blueprint/WidgetTree.h"
 
-void UTopDownHealthWidget::NativeConstruct()
+void UTopDownHealthWidget::NativeOnInitialized()
 {
-	Super::NativeConstruct();
+	Super::NativeOnInitialized();
 
 	if (!HealthBar && WidgetTree)
 	{
@@ -13,18 +13,17 @@ void UTopDownHealthWidget::NativeConstruct()
 			UProgressBar::StaticClass(), TEXT("HealthBar"));
 		WidgetTree->RootWidget = HealthBar;
 	}
+}
+
+void UTopDownHealthWidget::NativeConstruct()
+{
+	Super::NativeConstruct();
 
 	if (HealthBar)
 	{
 		SetDesiredSizeInViewport(FVector2D(320.0f, 28.0f));
 		SetPositionInViewport(FVector2D(32.0f, 32.0f));
 	}
-}
-
-void UTopDownHealthWidget::NativeDestruct()
-{
-	HealthBar = nullptr;
-	Super::NativeDestruct();
 }
 
 void UTopDownHealthWidget::SetHealth(float CurrentHealth, float MaxHealth)

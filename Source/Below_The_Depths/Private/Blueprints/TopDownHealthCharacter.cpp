@@ -13,6 +13,12 @@ void ATopDownHealthCharacter::BeginPlay()
 	EnsureHealthWidget();
 }
 
+void ATopDownHealthCharacter::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+	EnsureHealthWidget();
+}
+
 void ATopDownHealthCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	if (HealthWidget)

@@ -12,8 +12,8 @@ class BELOW_THE_DEPTHS_API UTopDownHealthWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
+	virtual void NativeOnInitialized() override;
 	virtual void NativeConstruct() override;
-	virtual void NativeDestruct() override;
 
 	UFUNCTION()
 	void SetHealth(float CurrentHealth, float MaxHealth);

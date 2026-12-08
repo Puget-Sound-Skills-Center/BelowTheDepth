@@ -20,6 +20,7 @@ class BELOW_THE_DEPTHS_API ATopDownHealthCharacter : public ACharacter
 public:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	virtual void PossessedBy(AController* NewController) override;
 	virtual void PawnClientRestart() override;
 	virtual float TakeDamage(
 		float DamageAmount,
