@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Engine/EngineTypes.h"
 #include "GameFramework/Character.h"
+#include "TimerManager.h"
 #include "TopDownHealthCharacter.generated.h"
 
 class UTopDownHealthWidget;
@@ -34,12 +35,19 @@ public:
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Health")
 	float CurrentHealth = 100.0f;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Health", meta = (ClampMin = "0.0"))
+	float InvulnerabilityDuration = 2.5f;
+
 	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnTopDownHealthChanged OnHealthChanged;
 
 private:
 	void EnsureHealthWidget();
+	void EndInvulnerability();
 
 	UPROPERTY(Transient)
 	TObjectPtr<UTopDownHealthWidget> HealthWidget;
+
+	FTimerHandle InvulnerabilityTimerHandle;
+	bool bIsInvulnerable = false;
 };

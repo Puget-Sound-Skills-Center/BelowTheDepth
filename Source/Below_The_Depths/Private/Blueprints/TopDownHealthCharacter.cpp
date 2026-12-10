@@ -8,6 +8,7 @@ void ATopDownHealthCharacter::BeginPlay()
 	Super::BeginPlay();
 
 	MaxHealth = FMath::Max(MaxHealth, 0.0f);
+	InvulnerabilityDuration = FMath::Max(InvulnerabilityDuration, 0.0f);
 	CurrentHealth = MaxHealth;
 	OnHealthChanged.Broadcast(CurrentHealth, MaxHealth);
 	EnsureHealthWidget();
@@ -28,6 +29,7 @@ void ATopDownHealthCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 		HealthWidget = nullptr;
 	}
 
+	GetWorldTimerManager().ClearTimer(InvulnerabilityTimerHandle);
 	Super::EndPlay(EndPlayReason);
 }
 
@@ -43,6 +45,11 @@ float ATopDownHealthCharacter::TakeDamage(
 	AController* EventInstigator,
 	AActor* DamageCauser)
 {
+	if (bIsInvulnerable)
+	{
+		return 0.0f;
+	}
+
 	const float AppliedDamage = Super::TakeDamage(
 		DamageAmount, DamageEvent, EventInstigator, DamageCauser);
 	if (AppliedDamage <= 0.0f)
@@ -55,9 +62,25 @@ float ATopDownHealthCharacter::TakeDamage(
 	if (!FMath::IsNearlyEqual(PreviousHealth, CurrentHealth))
 	{
 		OnHealthChanged.Broadcast(CurrentHealth, MaxHealth);
+
+		if (InvulnerabilityDuration > 0.0f)
+		{
+			bIsInvulnerable = true;
+			GetWorldTimerManager().SetTimer(
+				InvulnerabilityTimerHandle,
+				this,
+				&ATopDownHealthCharacter::EndInvulnerability,
+				InvulnerabilityDuration,
+				false);
+		}
 	}
 
 	return AppliedDamage;
+}
+
+void ATopDownHealthCharacter::EndInvulnerability()
+{
+	bIsInvulnerable = false;
 }
 
 void ATopDownHealthCharacter::EnsureHealthWidget()
