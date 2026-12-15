@@ -1,6 +1,6 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "{3ECCDA3B-4380-1223-FB8A-6B8E68EA60B7}",
+	"EngineAssociation": "{C2BD2AEE-447C-4132-1FCD-6D8F414FAA84}",
 	"Category": "",
 	"Description": "",
 	"Plugins": [
@@ -14,11 +14,6 @@
 		{
 			"Name": "AIAssistant",
 			"Enabled": true
-		},
-		{
-			"Name": "PaperZD",
-			"Enabled": true,
-			"MarketplaceURL": "com.epicgames.launcher://ue/marketplace/content/c4b43502026047d89296cd7bffd92828"
 		}
 	]
 }
