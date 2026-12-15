@@ -11,6 +11,10 @@ void ATopDownHealthCharacter::BeginPlay()
 	InvulnerabilityDuration = FMath::Max(InvulnerabilityDuration, 0.0f);
 	CurrentHealth = MaxHealth;
 	OnHealthChanged.Broadcast(CurrentHealth, MaxHealth);
+	OnExperienceChanged.Broadcast(
+		CurrentExperience,
+		ExperienceToNextLevel,
+		CurrentLevel);
 	EnsureHealthWidget();
 }
 
@@ -37,6 +41,27 @@ void ATopDownHealthCharacter::PawnClientRestart()
 {
 	Super::PawnClientRestart();
 	EnsureHealthWidget();
+}
+
+void ATopDownHealthCharacter::GrantExperience(int32 ExperienceAmount)
+{
+	if (ExperienceAmount <= 0)
+	{
+		return;
+	}
+
+	CurrentExperience += ExperienceAmount;
+	while (CurrentExperience >= ExperienceToNextLevel)
+	{
+		CurrentExperience -= ExperienceToNextLevel;
+		++CurrentLevel;
+		ExperienceToNextLevel += 50;
+	}
+
+	OnExperienceChanged.Broadcast(
+		CurrentExperience,
+		ExperienceToNextLevel,
+		CurrentLevel);
 }
 
 float ATopDownHealthCharacter::TakeDamage(
